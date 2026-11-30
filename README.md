@@ -56,6 +56,7 @@ Muito obrigado pela sua colaboração!
 - **Quest 1.3:** [O inventário: Matrizes e suas propriedades](https://oangelo.github.io/Introducao-a-Algebra-Linear/exercicios/capitulo-1/propriedades-matriciais.html) [👨‍🏫](https://oangelo.github.io/Introducao-a-Algebra-Linear/slide-decks/propriedades.html)
 - **Quest 1.4:** [O Artefato do "Undo": Matrizes Inversas](https://oangelo.github.io/Introducao-a-Algebra-Linear/exercicios/capitulo-1/matrizes-inversas.html) [👨‍🏫](https://oangelo.github.io/Introducao-a-Algebra-Linear/slide-decks/inversas.html)
 - **Mini-Chefe:** [Quiz da Fase 1](quiz/matrizes_e_sitemas.md)
+- **Especificação:** [Cap 1 — Sistemas e Matrizes](https://oangelo.github.io/Introducao-a-Algebra-Linear/especificacoes/capitulo-1-sistemas-e-matrizes/especificacao.html) — escopo e critério de aceite da avaliação de 16/dez
 
 <details><summary>🔍 Glossário da Fase 1</summary>
 
