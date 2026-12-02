@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Especificação 1 — Sistemas e Matrizes</title>
+    <link rel="stylesheet" href="../especificacoes.css" />
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  </head>
+  <body>
+    <main class="spec">
+      <header class="spec-header">
+        <p class="spec-kicker">ESPECIFICAÇÃO · CAP 1</p>
+        <h1 class="spec-title">Especificação 1 — Sistemas e Matrizes</h1>
+        <p class="spec-subtitle">
+          Introdução à Álgebra Linear — IPRJ/UERJ · 2026/2
+        </p>
+      </header>
+
+      <section class="spec-section">
+        <h2>O que este documento é</h2>
+        <p>
+          Esta especificação define o escopo, o critério de aceite e o protocolo
+          do resumo de memória do Capítulo 1. Ela não ensina a matemática: diz o
+          que o resumo precisa conter. Quem lê o resumo precisa conseguir
+          entender os tópicos de maneira clara e ver que ele atende a critérios
+          mínimos de legibilidade, organização e rigor matemático.
+        </p>
+        <p>
+          O material de estudo é o da Fase 1: as quatro quests
+          (<a href="../../exercicios/capitulo-1/sistemas-lineares.html"
+            >sistemas lineares</a
+          >,
+          <a href="../../exercicios/capitulo-1/eliminacao-gaussiana.html"
+            >eliminação gaussiana</a
+          >,
+          <a href="../../exercicios/capitulo-1/propriedades-matriciais.html"
+            >matrizes e operações</a
+          >,
+          <a href="../../exercicios/capitulo-1/matrizes-inversas.html"
+            >matrizes inversas</a
+          >) e os slides das aulas
+          (<a href="../../slide-decks/eliminacao_gaussiana.html">eliminação</a
+          >, <a href="../../slide-decks/propriedades.html">propriedades</a>,
+          <a href="../../slide-decks/inversas.html">inversas</a>). O livro é o
+          Anton, capítulo 1.
+        </p>
+        <p class="spec-note">
+          O resumo é escrito de memória, em sala, em 16/dez/2026. É ele que vale
+          nota. O rascunho da semana anterior não é entregue nem pontua.
+        </p>
+      </section>
+
+      <section class="spec-section">
+        <h2>1. Escopo — os seis títulos</h2>
+        <p>Um bloco para cada um, nesta ordem:</p>
+        <ol class="spec-list">
+          <li>
+            <p>
+              <strong>Sistema linear e solução</strong> — equação linear,
+              sistema de \(m\) equações e \(n\) incógnitas, solução e conjunto
+              solução; classificação em consistente ou inconsistente e, quando
+              consistente, em determinado ou indeterminado; leitura geométrica
+              no plano (duas retas: concorrentes, paralelas distintas,
+              coincidentes) e no espaço (planos). Símbolos: \(a_{ij}\) (coeficiente
+              da incógnita \(j\) na equação \(i\)), \(x_j\) (incógnita),
+              \(b_i\) (termo independente), \(m\), \(n\).
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Operações elementares e eliminação gaussiana</strong> —
+              matriz aumentada \([A|\vec b]\); as três operações elementares
+              \(L_i\leftrightarrow L_j\), \(L_i\leftarrow kL_i\) com
+              \(k\neq 0\) e \(L_i\leftarrow L_i+kL_j\); forma escalonada e forma
+              escalonada reduzida; pivô; diferença entre eliminação gaussiana e
+              Gauss-Jordan. Símbolos: \([A|\vec b]\), \(L_i\), \(k\), pivô.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Solução geral e parametrização</strong> — variável livre e
+              parâmetro; como ler o conjunto solução na forma escalonada
+              reduzida; sistema homogêneo \(A\vec x=\vec 0\), solução trivial e
+              solução não trivial. Símbolos: \(t\) (parâmetro), variável livre,
+              \(\vec 0\).
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Matrizes e operações</strong> — matriz \(A=(a_{ij})\) e
+              ordem \(m\times n\); soma, multiplicação por escalar, transposta e
+              produto (com a condição de dimensão \(n=p\) para \(AB\)); o que
+              vale (associativa, distributiva, \(AI=IA=A\)) e o que não vale
+              (comutatividade, cancelamento); \((AB)^T=B^TA^T\); matriz
+              diagonal, triangular e simétrica. Símbolos: \(A\), \(B\), \(a_{ij}\),
+              \(A^T\), \(I_n\), \(0\).
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Matriz inversa</strong> — definição \(AA^{-1}=A^{-1}A=I\);
+              unicidade; matriz singular e não singular; a fórmula \(2\times2\)
+              (trocar \(a\) e \(d\) de posição, trocar o sinal de \(b\) e de
+              \(c\), dividir por \(ad-bc\), que precisa ser diferente de zero); o
+              algoritmo \([A|I]\to[I|A^{-1}]\); quando a inversa não existe.
+              Símbolos: \(A^{-1}\), \(I\), \(a\), \(b\), \(c\), \(d\).
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Sistemas na forma matricial e modelagem</strong> —
+              \(A\vec x=\vec b\); quando \(A\) é invertível,
+              \(\vec x=A^{-1}\vec b\); traduzir um enunciado em sistema,
+              resolver e interpretar a resposta, inclusive nos casos
+              inconsistente e com infinitas soluções. Símbolos: \(A\), \(\vec x\),
+              \(\vec b\).
+            </p>
+          </li>
+        </ol>
+        <p>
+          Nenhum outro título entra. <strong>Ficam fora do escopo</strong>:
+          determinante e cofatores, regra de Cramer, posto, combinação linear e
+          espaço gerado, transformações lineares. A fórmula \(2\times2\) da
+          inversa entra como o número \(ad-bc\), sem o nome "determinante": isso
+          é Capítulo 2.
+        </p>
+      </section>
+
+      <section class="spec-section">
+        <h2>2. Critério de aceite — o que cada título precisa ter</h2>
+        <p>
+          Cada um dos seis títulos só é aceito se cumprir os seis itens abaixo:
+        </p>
+        <ul class="spec-list">
+          <li>
+            <strong>A definição em palavras</strong> — o que o objeto é, sem
+            fórmula.
+          </li>
+          <li>
+            <strong>Quando usar</strong> — a forma do problema que denuncia o
+            objeto: a assinatura que o distingue dos demais. É este item que
+            decide a escolha do método.
+          </li>
+          <li>
+            <strong>O procedimento</strong> — os passos, na ordem em que se
+            executam, do começo ao resultado.
+          </li>
+          <li>
+            <strong>O que é cada símbolo</strong> — os símbolos listados no
+            escopo do título: o que cada um representa no cálculo, e o que ele
+            percorre quando é variável.
+          </li>
+          <li>
+            <strong>Um exemplo resolvido</strong> — o exemplo que você usou para
+            estudar, com o passo a passo escrito por você.
+          </li>
+          <li><strong>Por que funciona</strong> — em palavras.</li>
+        </ul>
+        <p>
+          <strong>A demonstração é sugerida, não exigida.</strong> Se sobrar
+          tempo, faça <strong>uma</strong>, à sua escolha:
+        </p>
+        <ul class="spec-list">
+          <li>
+            <strong>(a)</strong> por que as três operações elementares não mudam
+            o conjunto solução de um sistema;
+          </li>
+          <li>
+            <strong>(b)</strong> por que o algoritmo \([A|I]\to[I|A^{-1}]\)
+            produz a inversa;
+          </li>
+          <li>
+            <strong>(c)</strong> por que a fórmula \(2\times2\) funciona
+            (verifique \(AA^{-1}=I\) diretamente);
+          </li>
+          <li>
+            <strong>(d)</strong> por que uma linha da forma \(0\ \cdots\ 0\mid c\),
+            com \(c\neq 0\), torna o sistema inconsistente.
+          </li>
+        </ul>
+        <p>
+          <strong>Como o critério vira nota.</strong> Dois números, cada um de 1
+          a 3:
+        </p>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Nível</th>
+              <th>Conteúdo</th>
+              <th>Forma</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>3</strong></td>
+              <td>
+                Os seis títulos estão completos e corretos, com rigor matemático
+              </td>
+              <td>
+                Acha os seis títulos, entende na primeira leitura, letra legível
+              </td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td>Passam com uma ou duas falhas de procedimento</td>
+              <td>Um dos três critérios de forma falha</td>
+            </tr>
+            <tr>
+              <td><strong>1</strong></td>
+              <td>
+                Não passam — falta o "quando usar", ou o procedimento não fecha
+              </td>
+              <td>Dois ou três falham</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>O conteúdo é o que conta; a forma desempata.</strong> Resumo
+          bonito que não resolve o problema não passa por conteúdo.
+        </p>
+      </section>
+
+      <section class="spec-section">
+        <h2>3. A semana antes, até o dia marcado</h2>
+        <p>
+          Você tem o material e sabe a data. Estude pelo que preferir — livro,
+          notas, vídeo ou IA. O que se espera nesse intervalo:
+        </p>
+        <ul class="spec-list">
+          <li>
+            <strong>Rascunhe várias vezes.</strong> A primeira versão serve para
+            descobrir o que você não sabe; a terceira é a que fica na cabeça.
+          </li>
+          <li>
+            <strong>Foque em entender, não em decorar.</strong> Provavelmente é
+            impossível decorar tantas coisas; o que se cobra é que você entenda
+            os tópicos e saiba aplicá-los com clareza.
+          </li>
+          <li>
+            <strong>Peça a um colega para ler — se quiser, e em qualquer
+            lugar.</strong>
+            Não precisa ser o da direita nem o da esquerda. Às vezes é fácil
+            entender o próprio texto, mas não para um terceiro; o aluno precisa
+            garantir que o professor entenda.
+          </li>
+          <li>
+            <strong
+              >Antes do dia da avaliação, escreva de cabeça um resumo que atenda
+              aos seis critérios e caiba em três folhas A4 (frente e
+              verso).</strong
+            >
+            Não é para entregar antes: é o teste que mostra se você já consegue.
+          </li>
+        </ul>
+      </section>
+
+      <section class="spec-section">
+        <h2>4. O dia do resumo</h2>
+        <ul class="spec-list">
+          <li>
+            <strong>Quarta, 16/dez/2026, 09:40–12:20, em sala e sem
+            consulta.</strong>
+            Você recebe
+            <strong>três folhas A4 (frente e verso), nada mais</strong>; o
+            resumo inteiro precisa caber nelas. Pode escrever a caneta e a
+            lápis. Nada em cima da mesa além das três folhas, caneta e lápis.
+          </li>
+          <li>
+            Seis blocos, um por título, na ordem do escopo. Os seis itens de
+            cada um, sem exceção — o limite de três folhas
+            <strong>não reduz o escopo</strong>; obriga a escrever com concisão.
+          </li>
+          <li>
+            <strong>Entrega:</strong> o resumo, nas três folhas recebidas. Quem
+            terminar antes pode entregar e sair.
+          </li>
+        </ul>
+      </section>
+
+      <footer class="spec-footer">
+        Especificação 1 · Introdução à Álgebra Linear · IPRJ/UERJ · 2026/2 ·
+        <a href="../../planejamento/planejamento-IAL-2026-2.md">cronograma</a>
+      </footer>
+    </main>
+  </body>
+</html>
